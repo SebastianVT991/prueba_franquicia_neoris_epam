@@ -12,13 +12,11 @@ El proyecto consiste en el desarrollo de una API REST para gestionar la informac
 
 La solución permite:
 
-- Crear y consultar franquicias.
+- Crear franquicias.
 - Actualizar el nombre de una franquicia.
 - Registrar sucursales asociadas a una franquicia.
-- Consultar las sucursales de una franquicia.
 - Actualizar el nombre de una sucursal.
 - Registrar productos asociados a una sucursal.
-- Consultar los productos de una sucursal.
 - Actualizar el nombre de un producto.
 - Modificar el stock de un producto.
 - Eliminar productos.
@@ -283,7 +281,6 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 |---|---|---|
 | POST | `/api/franquicias` | Crear franquicia |
 | GET | `/api/franquicias` | Listar franquicias |
-| GET | `/api/franquicias/{id}` | Consultar franquicia |
 | PUT | `/api/franquicias/{id}` | Actualizar franquicia |
 
 ### 12.2. Sucursales
@@ -291,7 +288,6 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/franquicias/{franquiciaId}/sucursales` | Crear sucursal |
-| GET | `/api/franquicias/{franquiciaId}/sucursales` | Listar sucursales de una franquicia |
 | GET | `/api/sucursales/{id}` | Consultar sucursal |
 | PUT | `/api/sucursales/{id}` | Actualizar sucursal |
 
@@ -300,7 +296,6 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/sucursales/{sucursalId}/productos` | Crear producto |
-| GET | `/api/sucursales/{sucursalId}/productos` | Listar productos de una sucursal |
 | DELETE | `/api/sucursales/{sucursalId}/productos/{productoId}` | Eliminar producto |
 | PATCH | `/api/productos/{id}/stock` | Actualizar stock |
 | PUT | `/api/productos/{id}` | Actualizar nombre del producto |
@@ -353,7 +348,7 @@ Content-Type: application/json
 ### Actualizar stock
 
 ```http
-PATCH /api/productos/1/stock
+PUT /api/productos/1/stock
 Content-Type: application/json
 ```
 
@@ -422,8 +417,8 @@ Este comando compila el proyecto y ejecuta las pruebas configuradas en Maven.
 
 Las operaciones funcionales de la API también se validaron mediante Postman, incluyendo:
 
-- Creación y consulta de franquicias.
-- Creación y consulta de sucursales.
+- Creación de franquicias.
+- Creación de sucursales.
 - Creación, modificación y eliminación de productos.
 - Actualización de stock.
 - Consulta de productos con mayor stock.
@@ -457,16 +452,16 @@ Completar con el dominio generado por Railway:
 
 ```text
 API:
-https://TU-DOMINIO-RAILWAY
+https://pruebafranquicianeorisepam-production.up.railway.app/
 
 Swagger:
-https://TU-DOMINIO-RAILWAY/swagger-ui.html
+https://pruebafranquicianeorisepam-production.up.railway.app/swagger-ui.html
 
 OpenAPI:
-https://TU-DOMINIO-RAILWAY/v3/api-docs
+https://pruebafranquicianeorisepam-production.up.railway.app/v3/api-docs
 
 Health Check:
-https://TU-DOMINIO-RAILWAY/actuator/health
+https://pruebafranquicianeorisepam-production.up.railway.app/actuator/health
 ```
 
 ## 18. Monitoreo
@@ -490,7 +485,6 @@ Una respuesta satisfactoria presenta:
 ## 19. Seguridad y buenas prácticas
 
 - Uso de variables de entorno para credenciales.
-- Exclusión de archivos sensibles mediante `.gitignore`.
 - Validación de datos de entrada.
 - Manejo centralizado de excepciones.
 - Restricciones de integridad referencial en MySQL.
