@@ -3,6 +3,7 @@ package com.web.franquiciasrest.controller;
 import com.web.franquiciasrest.dto.request.ProductoNombreRequestDTO;
 import com.web.franquiciasrest.dto.request.ProductoRequestDTO;
 import com.web.franquiciasrest.dto.request.StockRequestDTO;
+import com.web.franquiciasrest.dto.response.ProductoMayorStockResponseDTO;
 import com.web.franquiciasrest.dto.response.ProductoResponseDTO;
 import com.web.franquiciasrest.service.ProductoService;
 import jakarta.validation.Valid;
@@ -10,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @RestController
@@ -49,6 +51,12 @@ public class ProductoController {
 
         return productoService.actualizarNombre(id, request)
                 .map(ResponseEntity::ok);
+    }
+
+    @GetMapping("/franquicias/{franquiciaId}/productos/mayor-stock")
+    public Flux<ProductoMayorStockResponseDTO> obtenerMayorStockSucursal(@PathVariable Long franquiciaId) {
+
+        return productoService.obtenerMayorStockSucursal(franquiciaId);
     }
 
 }
