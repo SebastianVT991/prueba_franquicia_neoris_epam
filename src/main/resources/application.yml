@@ -6,12 +6,12 @@ spring:
       schema-locations: classpath:schema.sql
 
   r2dbc:
-    url: r2dbc:mysql://localhost:3306/franquicias_db?sslMode=DISABLED
-    username: root
-    password: 12345678
+    url: r2dbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslMode=DISABLED
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
 
 server:
-  port: 8080
+  port: ${PORT}
 
 management:
   endpoints:
