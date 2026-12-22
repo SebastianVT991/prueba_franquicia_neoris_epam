@@ -409,17 +409,17 @@ La aplicación se encuentra desplegada en Railway utilizando dos servicios:
 1. **API-Franquicias:** aplicación Spring Boot construida mediante Dockerfile.
 2. **MySQL:** servicio administrado de base de datos.
 
-La API utiliza referencias de variables de Railway para conectarse a MySQL mediante la red privada.
+La API utiliza referencias de variables de Railway para conectarse a MySQL mediante una red publica.
 
 Variables utilizadas por la API:
 
 | Variable | Referencia de Railway |
 |---|---|
-| `DB_HOST` | `${{MySQL.MYSQLHOST}}` |
-| `DB_PORT` | `${{MySQL.MYSQLPORT}}` |
-| `DB_NAME` | `${{MySQL.MYSQLDATABASE}}` |
-| `DB_USER` | `${{MySQL.MYSQLUSER}}` |
-| `DB_PASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
+| `DB_HOST` | `nozomi.proxy.rlwy.net` |
+| `DB_PORT` | `21505` |
+| `DB_NAME` | `railway` |
+| `DB_USER` | `root` |
+| `DB_PASSWORD` | `hPrndMkPqnFSPjHRsFXiHWdPUAyxFIiq` |
 
 El nombre `MySQL` debe coincidir con el nombre real del servicio de base de datos.
 
