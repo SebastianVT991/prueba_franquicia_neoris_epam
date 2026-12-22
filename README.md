@@ -278,7 +278,6 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/franquicias` | Crear franquicia |
-| GET | `/api/franquicias` | Listar franquicias |
 | PUT | `/api/franquicias/{id}` | Actualizar franquicia |
 
 ### 12.2. Sucursales
