@@ -158,57 +158,7 @@ Ingresar al directorio:
 cd prueba_franquicia_neoris_epam
 ```
 
-## 7. Configuración de variables de entorno
-
-Crear un archivo `.env` en la raíz del proyecto.
-
-Ejemplo:
-
-```env
-MYSQL_ROOT_PASSWORD=CAMBIAR_POR_UNA_CLAVE_SEGURA
-MYSQL_DATABASE=franquicias_db
-MYSQL_USER=franquicias_user
-MYSQL_PASSWORD=CAMBIAR_POR_UNA_CLAVE_SEGURA
-MYSQL_PORT=3306
-```
-
-**Importante:** el archivo `.env` contiene credenciales y no debe publicarse en GitHub.
-
-Para facilitar la configuración de otros desarrolladores se puede incluir un `.env.example` sin credenciales reales.
-
-## 8. Ejecutar MySQL con Docker Compose
-
-Levantar el servicio de base de datos:
-
-```bash
-docker compose up -d
-```
-
-Verificar el estado del contenedor:
-
-```bash
-docker compose ps
-```
-
-Consultar los logs:
-
-```bash
-docker compose logs -f mysql
-```
-
-El servicio debe quedar disponible en el puerto local configurado, normalmente `3306`.
-
-Para detener el servicio:
-
-```bash
-docker compose down
-```
-
-Los datos se conservan mediante el volumen persistente de Docker.
-
-No utilizar `docker compose down -v` si se desea conservar la información almacenada.
-
-## 9. Configuración de Spring Boot
+## 7. Configuración de Spring Boot
 
 La aplicación utiliza Spring Data R2DBC para conectarse a MySQL.
 
@@ -226,7 +176,7 @@ En el entorno local se utilizan valores predeterminados definidos en `applicatio
 
 La inicialización del esquema se realiza mediante `schema.sql`.
 
-## 10. Ejecutar la aplicación
+## 8. Ejecutar la aplicación
 
 Desde Windows:
 
@@ -246,7 +196,7 @@ La API estará disponible normalmente en:
 http://localhost:8080
 ```
 
-## 11. Documentación Swagger
+## 9. Documentación Swagger
 
 La documentación interactiva se encuentra disponible en:
 
@@ -268,25 +218,25 @@ La documentación organiza las operaciones en tres grupos:
 - Sucursales.
 - Productos.
 
-## 12. Endpoints REST
+## 10. Endpoints REST
 
 Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 
-### 12.1. Franquicias
+### 10.1. Franquicias
 
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/franquicias` | Crear franquicia |
 | PUT | `/api/franquicias/{id}` | Actualizar franquicia |
 
-### 12.2. Sucursales
+### 10.2. Sucursales
 
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/franquicias/{franquiciaId}/sucursales` | Crear sucursal |
 | PUT | `/api/sucursales/{id}` | Actualizar sucursal |
 
-### 12.3. Productos
+### 10.3. Productos
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -296,7 +246,7 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 | PUT | `/api/productos/{id}` | Actualizar nombre del producto |
 | GET | `/api/franquicias/{franquiciaId}/productos/mayor-stock` | Consultar productos con mayor stock por sucursal |
 
-## 13. Ejemplos de solicitudes
+## 11. Ejemplos de solicitudes
 
 Los siguientes ejemplos muestran la estructura de los datos enviados a la API.
 
@@ -374,7 +324,7 @@ GET /api/franquicias/1/productos/mayor-stock
 
 La consulta devuelve los productos con el mayor stock de cada sucursal. Si existe un empate, se devuelven todos los productos que comparten el valor máximo.
 
-## 14. Manejo de errores
+## 12. Manejo de errores
 
 La aplicación implementa un manejador global de excepciones mediante `@RestControllerAdvice`.
 
@@ -389,7 +339,7 @@ Principales códigos HTTP:
 | 409 | Conflicto con una regla de negocio |
 | 500 | Error interno del servidor |
 
-## 15. Programación reactiva
+## 13. Programación reactiva
 
 La aplicación utiliza Spring WebFlux, Project Reactor y Spring Data R2DBC.
 
@@ -400,7 +350,7 @@ Los principales tipos reactivos utilizados son:
 
 La comunicación entre controladores, servicios y repositorios se mantiene dentro del flujo reactivo, evitando operaciones bloqueantes como `.block()`.
 
-## 16. Despliegue en Railway
+## 14. Despliegue en Railway
 
 La aplicación se encuentra desplegada en Railway utilizando dos servicios:
 
@@ -439,7 +389,7 @@ Health Check:
 https://pruebafranquicianeorisepam-production.up.railway.app/actuator/health
 ```
 
-## 18. Monitoreo
+## 15. Monitoreo
 
 La aplicación utiliza Spring Boot Actuator para comprobar su estado de ejecución.
 
@@ -457,7 +407,7 @@ Una respuesta satisfactoria presenta:
 }
 ```
 
-## 19. Seguridad y buenas prácticas
+## 16. Seguridad y buenas prácticas
 
 - Uso de variables de entorno para credenciales.
 - Validación de datos de entrada.
@@ -468,7 +418,7 @@ Una respuesta satisfactoria presenta:
 - Persistencia mediante R2DBC.
 - Despliegue de API y base de datos como servicios independientes.
 
-## 20. Autor
+## 17. Autor
 
 **Desarrollador:** Sebastián Vergara
 
