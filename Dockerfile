@@ -9,12 +9,11 @@ RUN mv -f target/*.jar franquicias.jar
 
 FROM eclipse-temurin:17-jre
 
-ARG PORT
-ENV PORT=8080
+WORKDIR /app
 
-COPY --from=build /app/franquicias.jar .
+COPY --from=build /app/franquicias.jar franquicias.jar
 
 RUN useradd runtime
 USER runtime
 
-ENTRYPOINT [ "java", "-Dserver.port=8080", "-jar", "franquicias.jar" ]
+ENTRYPOINT [ "java", "-jar", "franquicias.jar" ]

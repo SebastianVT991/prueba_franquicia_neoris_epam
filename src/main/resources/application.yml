@@ -11,7 +11,7 @@ spring:
     password: ${DB_PASSWORD}
 
 server:
-  port: ${PORT}
+  port: ${PORT:8080}
 
 management:
   endpoints:
