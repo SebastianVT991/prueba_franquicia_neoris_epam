@@ -216,12 +216,11 @@ Las variables de conexión son:
 
 | Variable | Descripción |
 |---|---|
-| `DB_HOST` | Host de MySQL |
-| `DB_PORT` | Puerto de MySQL |
-| `DB_NAME` | Nombre de la base de datos |
-| `DB_USER` | Usuario de conexión |
-| `DB_PASSWORD` | Contraseña |
-| `PORT` | Puerto HTTP de la aplicación |
+| `DB_HOST` | localhost |
+| `DB_PORT` | 3306 |
+| `DB_NAME` | franquicias_db |
+| `DB_USER` | root |
+| `PORT` | 3306 |
 
 En el entorno local se utilizan valores predeterminados definidos en `application.yml`.
 
