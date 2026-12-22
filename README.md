@@ -86,8 +86,6 @@ franquicias/
 │   │
 │   └── test/
 │
-├── .dockerignore
-├── .gitignore
 ├── docker-compose.yml
 ├── Dockerfile
 ├── pom.xml
