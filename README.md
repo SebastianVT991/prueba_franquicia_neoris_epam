@@ -286,7 +286,6 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/franquicias/{franquiciaId}/sucursales` | Crear sucursal |
-| GET | `/api/sucursales/{id}` | Consultar sucursal |
 | PUT | `/api/sucursales/{id}` | Actualizar sucursal |
 
 ### 12.3. Productos
@@ -295,7 +294,7 @@ Los siguientes endpoints corresponden a las operaciones implementadas en la API.
 |---|---|---|
 | POST | `/api/sucursales/{sucursalId}/productos` | Crear producto |
 | DELETE | `/api/sucursales/{sucursalId}/productos/{productoId}` | Eliminar producto |
-| PATCH | `/api/productos/{id}/stock` | Actualizar stock |
+| PUT | `/api/productos/{id}/stock` | Actualizar stock |
 | PUT | `/api/productos/{id}` | Actualizar nombre del producto |
 | GET | `/api/franquicias/{franquiciaId}/productos/mayor-stock` | Consultar productos con mayor stock por sucursal |
 
