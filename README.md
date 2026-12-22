@@ -379,14 +379,6 @@ Completar con el dominio generado por Railway:
 API:
 https://pruebafranquicianeorisepam-production.up.railway.app/
 
-Swagger:
-https://pruebafranquicianeorisepam-production.up.railway.app/swagger-ui.html
-
-OpenAPI:
-https://pruebafranquicianeorisepam-production.up.railway.app/v3/api-docs
-
-Health Check:
-https://pruebafranquicianeorisepam-production.up.railway.app/actuator/health
 ```
 
 ## 15. Monitoreo
