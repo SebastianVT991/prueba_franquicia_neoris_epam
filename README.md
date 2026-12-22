@@ -402,27 +402,7 @@ Los principales tipos reactivos utilizados son:
 
 La comunicación entre controladores, servicios y repositorios se mantiene dentro del flujo reactivo, evitando operaciones bloqueantes como `.block()`.
 
-## 16. Pruebas y validaciones
-
-Para ejecutar la verificación del proyecto:
-
-```bash
-mvnw.cmd clean verify
-```
-
-Este comando compila el proyecto y ejecuta las pruebas configuradas en Maven.
-
-Las operaciones funcionales de la API también se validaron mediante Postman, incluyendo:
-
-- Creación de franquicias.
-- Creación de sucursales.
-- Creación, modificación y eliminación de productos.
-- Actualización de stock.
-- Consulta de productos con mayor stock.
-- Validaciones de errores HTTP.
-- Persistencia de información después de reiniciar la aplicación.
-
-## 17. Despliegue en Railway
+## 16. Despliegue en Railway
 
 La aplicación se encuentra desplegada en Railway utilizando dos servicios:
 
